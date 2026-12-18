@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const { body } = require('express-validator');
+const auth = require('../middleware/auth');
+const c = require('../controllers/taskController');
+router.use(auth);
+router.get('/stats', c.stats);
+router.get('/', c.list);
+const rules = [body('title').optional().trim().notEmpty().withMessage('Task title cannot be empty.').isLength({ max: 120 }), body('description').optional().isLength({ max: 2000 }), body('priority').optional().isIn(['Low','Medium','High']), body('status').optional().isIn(['Todo','In Progress','Completed']), body('category').optional().isLength({ max: 40 }), body('steps').optional().isArray({ max: 20 })];
+router.post('/', [body('title').trim().notEmpty().withMessage('Task title is required.').isLength({ max: 120 }), ...rules.slice(1)], c.create);
+router.patch('/:id', rules, c.update);
+router.delete('/:id', c.remove);
+module.exports = router;

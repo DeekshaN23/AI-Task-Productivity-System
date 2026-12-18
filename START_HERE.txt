@@ -1,0 +1,12 @@
+TASKFLOW QUICK START
+
+1) Install Node.js 18.18+ and MongoDB (local) or create a MongoDB Atlas database.
+2) Terminal 1: cd backend && npm install
+3) Copy backend/.env.example to backend/.env; set a strong JWT_SECRET and MONGODB_URI.
+4) Run: npm run dev
+5) Terminal 2: cd frontend && npm install
+6) Copy frontend/.env.example to frontend/.env (default URL is fine).
+7) Run: npm run dev
+8) Open http://localhost:5173 and register an account.
+
+Read README.md before making a submission. This project has not been deployed or independently tested in your environment.

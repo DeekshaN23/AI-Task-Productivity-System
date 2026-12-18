@@ -1,0 +1,1 @@
+After running the application, add genuine screenshots here. Suggested captures: registration/login, dashboard with tasks, filters, task editor, AI breakdown result, mobile responsive view. Do not add fabricated screenshots.
